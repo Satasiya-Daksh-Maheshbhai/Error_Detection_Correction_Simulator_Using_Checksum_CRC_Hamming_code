@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CN Error Detection & Correction</title>
+<style>
+    body {
+        background:#0b1220;
+        color:#e5e7eb;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        padding:20px;
+    }
+
+    h1 {
+        color:paleturquoise;
+        text-align:center;
+        margin-bottom:25px;
+    }
+
+    .box {
+        background:#020617;
+        padding:22px;
+        border-radius:14px;
+        max-width:900px;
+        margin:auto;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    label {
+        display:block;
+        margin-top:12px;
+        font-weight:600;
+        color:#f5cbe1;
+    }
+
+    input, select {
+        width:100%;
+        padding:9px;
+        margin-top:6px;
+        border-radius:8px;
+        border:1px solid #334155;
+        background:#020617;
+        color:#ebe5e8;
+        
+    }
+
+    input::placeholder {
+        color:#64748b;
+    }
+
+    button {
+        width:100%;
+        background:#2563eb;
+        color:white;
+        font-weight:600;
+        padding:10px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        margin-top:18px;
+        transition:0.2s ease;
+    }
+
+    button:hover {
+        background:#1d4ed8;
+    }
+
+    table {
+        width:100%;
+        border-collapse:collapse;
+        margin-top:25px;
+        background:#020617;
+        border-radius:12px;
+        overflow:hidden;
+    }
+
+    th {
+        background:#020617;
+        color:#e0e7ff;
+        padding:12px;
+        font-size:15px;
+        border-bottom:3px solid #334155;
+    }
+
+    th:first-child {
+        border-bottom-color:#22c55e; /* Sender */
+    }
+
+    th:last-child {
+        border-bottom-color:#f97316; /* Receiver */
+    }
+
+    td {
+        border:1px solid #334155;
+        padding:14px;
+        vertical-align:top;
+        width:50%;
+    }
+
+    pre {
+        white-space:pre-wrap;
+        font-family: "JetBrains Mono", Consolas, monospace;
+        font-size:14px;
+        line-height:1.55;
+        color:#e5e7eb;
+    }
+</style>
+
+</head>
+
+<body>
+
+<h1>Error Detection & Correction Simulator</h1>
+
+<div class="box">
+
+    <label>Technique</label>
+    <select id="technique">
+        <option value="">-- Select --</option>
+        <option value="checksum">Checksum</option>
+        <option value="crc">CRC</option>
+        <option value="hamming">Hamming Code</option>
+    </select>
+
+    <label>Binary Data</label>
+    <input id="data" placeholder="Example: 10101001">
+
+    <label id="bitLabel" style="display:none">Checksum Bit Size (4 or 8)</label>
+    <input id="bits" placeholder="4 or 8" style="display:none">
+
+    <label id="polyLabel" style="display:none">CRC Divisor (Polynomial)</label>
+    <input id="poly" placeholder="Example: 1101" style="display:none">
+
+    <button id="runBtn">Simulate</button>
+
+    <div id="output"></div>
+
+</div>
+
+<script src="/static/simulator/logic.js"></script>
+</body>
+</html>
