@@ -1,2 +1,2 @@
-# Error_Detection_-_Correction_Simulator_Using_Checksum_CRC_Hamming_code
+# Error_Detection_Correction_Simulator_Using_Checksum_CRC_Hamming_code
 hamming code
